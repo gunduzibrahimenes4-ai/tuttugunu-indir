@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: tuttugunu-indir
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: TI_PASSWORD
+        sync: false
+      - key: TI_USERNAME
+        value: videoal
+      - key: TI_ALLOWED_HOSTS
+        value: commons.wikimedia.org,upload.wikimedia.org,interactive-examples.mdn.mozilla.net
+      - key: TI_MAX_MIB
+        value: '64'
+      - key: TI_STAGE_SECONDS
+        value: '180'
+      - key: TI_MAX_SEGMENTS
+        value: '500'

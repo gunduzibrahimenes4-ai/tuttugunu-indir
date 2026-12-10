@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="İzinli video ve ses kaynaklarını çözümle ve cihazına kaydet.">
+  <title>Tuttuğunu İndir — Video ve ses indirici</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/brand.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-6-5.7L12 6m2 5a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 6 5.7l2-2.2"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 5h6m-6 4h6"/></symbol>
+    <symbol id="icon-reload" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0 0 4m0-9v5h-5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.4 15a8.5 8.5 0 0 1-11.3-11.3A8.5 8.5 0 1 0 20.4 15z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <a class="skip-link" href="#indir">İndirme formuna geç</a>
+  <header class="site-header">
+    <div class="header wrap">
+      <a class="brand" href="/" aria-label="Tuttuğunu İndir ana sayfa">
+            <svg aria-hidden="true" class="boat-art boat-nav" fill="none" focusable="false" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+            <clipPath id="waveClipMain-nav">
+            <rect height="60" rx="28" width="188" x="16" y="102"></rect>
+            </clipPath>
+            <linearGradient id="accentGradMain-nav" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="var(--primary)"></stop>
+            <stop offset="100%" stop-color="var(--accent)"></stop>
+            </linearGradient>
+            </defs>
+            <g class="anim-sparkle-1 boat-secondary">
+            <path d="M44 46L46.5 52.5L53 55L46.5 57.5L44 64L41.5 57.5L35 55L41.5 52.5L44 46Z" fill="currentColor"></path>
+            </g>
+            <g class="anim-sparkle-2 boat-accent">
+            <path d="M178 38L180 43L185 45L180 47L178 52L176 47L171 45L176 43L178 38Z" fill="currentColor"></path>
+            </g>
+            <g clip-path="url(#waveClipMain-nav)">
+            <g class="anim-wave-back">
+            <path d="M-40 124 Q -10 112, 20 124 T 80 124 T 140 124 T 200 124 T 260 124 T 320 124 L 320 175 L -40 175 Z" fill="var(--wave-2)"></path>
+            </g>
+            </g>
+            <g class="anim-boat" id="mainBoatGroup-nav">
+            <polygon fill="var(--boat-mid)" points="110,22 64,95 110,95"></polygon>
+            <polygon fill="var(--boat-light)" points="110,22 156,95 110,95"></polygon>
+            <polygon fill="var(--boat-shadow)" opacity="0.45" points="110,22 96,95 110,95"></polygon>
+            <g class="anim-download-arrow">
+            <path d="M110 50 V73 M102 65 L110 74 L118 65" stroke="url(#accentGradMain-nav)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2"></path>
+            </g>
+            <polygon fill="var(--boat-shadow)" points="34,92 110,95 84,126 52,120"></polygon>
+            <polygon fill="var(--boat-light)" points="186,92 110,95 136,126 168,120"></polygon>
+            <polygon fill="var(--boat-mid)" points="110,95 84,126 136,126"></polygon>
+            <polygon fill="var(--boat-deep)" opacity="0.92" points="52,120 168,120 152,130 68,130"></polygon>
+            <path d="M110 22 L110 95 M34 92 L186 92 M110 95 L84 126 M110 95 L136 126" stroke="var(--primary-dark)" stroke-opacity="0.18" stroke-width="1.2"></path>
+            </g>
+            <g clip-path="url(#waveClipMain-nav)">
+            <g class="anim-wave-front">
+            <path d="M-40 130 Q -10 118, 20 130 T 80 130 T 140 130 T 200 130 T 260 130 T 320 130 L 320 175 L -40 175 Z" fill="var(--wave-1)"></path>
+            <path d="M-40 130 Q -10 118, 20 130 T 80 130 T 140 130 T 200 130 T 260 130 T 320 130" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"></path>
+            </g>
+            </g>
+            </svg>
+        <span>tuttuğunu <b>indir.</b></span>
+      </a>
+      <nav aria-label="Ana gezinme">
+        <a href="#indir">İndirici</a>
+        <a href="#dosyalar">Dosyalarım</a>
+        <a href="#yardim">Yardım</a>
+      </nav>
+      <button type="button" id="theme" class="theme-toggle" aria-pressed="false" aria-label="Koyu temaya geç">
+        <svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg>
+        <span id="theme-label">Koyu tema</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="intro-heading">
+      <div class="intro-copy">
+        <p class="eyebrow">Video ve ses indirici</p>
+        <h1 id="intro-heading">Bağlantıdan<br><em>dosyaya.</em></h1>
+        <p class="intro-description">İndirme yetkin olan bir video veya ses bağlantısı ekle, biçimini seç ve dosyayı cihazına kaydet.</p>
+      </div>
+      <button type="button" class="boat-stage" id="boat-stage" aria-label="Kağıttan gemiyi hareket ettir">
+        <span class="boat-orbit boat-orbit-outer" aria-hidden="true"></span>
+        <span class="boat-orbit boat-orbit-inner" aria-hidden="true"></span>
+            <svg aria-hidden="true" class="boat-art boat-hero" fill="none" focusable="false" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+            <clipPath id="waveClipMain-hero">
+            <rect height="60" rx="28" width="188" x="16" y="102"></rect>
+            </clipPath>
+            <linearGradient id="accentGradMain-hero" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="var(--primary)"></stop>
+            <stop offset="100%" stop-color="var(--accent)"></stop>
+            </linearGradient>
+            </defs>
+            <g class="anim-sparkle-1 boat-secondary">
+            <path d="M44 46L46.5 52.5L53 55L46.5 57.5L44 64L41.5 57.5L35 55L41.5 52.5L44 46Z" fill="currentColor"></path>
+            </g>
+            <g class="anim-sparkle-2 boat-accent">
+            <path d="M178 38L180 43L185 45L180 47L178 52L176 47L171 45L176 43L178 38Z" fill="currentColor"></path>
+            </g>
+            <g clip-path="url(#waveClipMain-hero)">
+            <g class="anim-wave-back">
+            <path d="M-40 124 Q -10 112, 20 124 T 80 124 T 140 124 T 200 124 T 260 124 T 320 124 L 320 175 L -40 175 Z" fill="var(--wave-2)"></path>
+            </g>
+            </g>
+            <g class="anim-boat" id="mainBoatGroup-hero">
+            <polygon fill="var(--boat-mid)" points="110,22 64,95 110,95"></polygon>
+            <polygon fill="var(--boat-light)" points="110,22 156,95 110,95"></polygon>
+            <polygon fill="var(--boat-shadow)" opacity="0.45" points="110,22 96,95 110,95"></polygon>
+            <g class="anim-download-arrow">
+            <path d="M110 50 V73 M102 65 L110 74 L118 65" stroke="url(#accentGradMain-hero)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2"></path>
+            </g>
+            <polygon fill="var(--boat-shadow)" points="34,92 110,95 84,126 52,120"></polygon>
+            <polygon fill="var(--boat-light)" points="186,92 110,95 136,126 168,120"></polygon>
+            <polygon fill="var(--boat-mid)" points="110,95 84,126 136,126"></polygon>
+            <polygon fill="var(--boat-deep)" opacity="0.92" points="52,120 168,120 152,130 68,130"></polygon>
+            <path d="M110 22 L110 95 M34 92 L186 92 M110 95 L84 126 M110 95 L136 126" stroke="var(--primary-dark)" stroke-opacity="0.18" stroke-width="1.2"></path>
+            </g>
+            <g clip-path="url(#waveClipMain-hero)">
+            <g class="anim-wave-front">
+            <path d="M-40 130 Q -10 118, 20 130 T 80 130 T 140 130 T 200 130 T 260 130 T 320 130 L 320 175 L -40 175 Z" fill="var(--wave-1)"></path>
+            <path d="M-40 130 Q -10 118, 20 130 T 80 130 T 140 130 T 200 130 T 260 130 T 320 130" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"></path>
+            </g>
+            </g>
+            </svg>
+      </button>
+    </section>
+    <section class="workbench" id="indir" aria-labelledby="form-heading" tabindex="-1">
+      <div class="form-head">
+        <h2 id="form-heading">Bağlantı ekle</h2>
+        <button type="button" class="text-button" id="example" hidden>
+          Örnek bağlantı <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </button>
+      </div>
+      <form id="form" novalidate>
+        <label for="url" class="field-label">Video, bölüm veya gönderi bağlantısı</label>
+        <div class="urlbox">
+          <svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg>
+          <input id="url" name="url" type="url" inputmode="url" placeholder="https://…" required maxlength="4096" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="url-hint">
+          <button type="button" id="paste" class="secondary paste">Yapıştır</button>
+        </div>
+        <p class="field-hint" id="url-hint">İndirme iznin olan bir sayfanın veya medya dosyasının HTTPS adresini gir.</p>
+        <div class="form-controls">
+          <label class="field-label" for="format">Dosya biçimi
+            <select id="format" name="format">
+              <option value="mp4">MP4 · Video</option>
+              <option value="webm">WebM · Video</option>
+              <option value="mkv">MKV · Video</option>
+              <option value="mp3">MP3 · Ses</option>
+              <option value="m4a">M4A · Ses</option>
+            </select>
+          </label>
+          <label class="field-label" for="quality">Video kalitesi
+            <select id="quality" name="quality">
+              <option value="0">Otomatik</option>
+              <option value="2160">2160p</option>
+              <option value="1440">1440p</option>
+              <option value="1080">1080p</option>
+              <option value="720">720p</option>
+              <option value="480">480p</option>
+              <option value="360">360p</option>
+            </select>
+          </label>
+          <label class="permission option-switch" for="show-options">
+            <input id="show-options" name="show-options" type="checkbox">
+            <span>Varsa akış ve ses seçeneklerini listele</span>
+          </label>
+          <label class="permission" for="permitted">
+            <input id="permitted" name="permitted" type="checkbox" required>
+            <span>Bu kaynağı indirme ve kullanma yetkim var.</span>
+          </label>
+          <button id="submit" class="primary" type="submit">
+            <span id="submit-label">Dosyayı hazırla</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg>
+          </button>
+        </div>
+        <p class="feedback" id="message" role="status"></p>
+      </form>
+      <div class="form-note">
+        <span id="engine-summary">Sayfa analizi · HTTPS · HLS · DASH</span>
+        <a href="#yardim" id="limit">Kaynaklar ve sınırlar</a>
+      </div>
+    </section>
+    <section class="files" id="dosyalar" aria-labelledby="files-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="files-heading">Dosyalarım</h2>
+          <p id="status">İşlemler yükleniyor…</p>
+        </div>
+        <button type="button" class="secondary refresh" id="refresh">
+          <svg class="icon" aria-hidden="true"><use href="#icon-reload"/></svg> Yenile
+        </button>
+      </div>
+      <div id="active-voyage" class="active-voyage" hidden>
+            <svg aria-hidden="true" class="boat-art boat-loader" fill="none" focusable="false" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+            <clipPath id="waveClipMain-loader">
+            <rect height="60" rx="28" width="188" x="16" y="102"></rect>
+            </clipPath>
+            <linearGradient id="accentGradMain-loader" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="var(--primary)"></stop>
+            <stop offset="100%" stop-color="var(--accent)"></stop>
+            </linearGradient>
+            </defs>
+            <g class="anim-sparkle-1 boat-secondary">
+            <path d="M44 46L46.5 52.5L53 55L46.5 57.5L44 64L41.5 57.5L35 55L41.5 52.5L44 46Z" fill="currentColor"></path>
+            </g>
+            <g class="anim-sparkle-2 boat-accent">
+            <path d="M178 38L180 43L185 45L180 47L178 52L176 47L171 45L176 43L178 38Z" fill="currentColor"></path>
+            </g>
+            <g clip-path="url(#waveClipMain-loader)">
+            <g class="anim-wave-back">
+            <path d="M-40 124 Q -10 112, 20 124 T 80 124 T 140 124 T 200 124 T 260 124 T 320 124 L 320 175 L -40 175 Z" fill="var(--wave-2)"></path>
+            </g>
+            </g>
+            <g class="anim-boat" id="mainBoatGroup-loader">
+            <polygon fill="var(--boat-mid)" points="110,22 64,95 110,95"></polygon>
+            <polygon fill="var(--boat-light)" points="110,22 156,95 110,95"></polygon>
+            <polygon fill="var(--boat-shadow)" opacity="0.45" points="110,22 96,95 110,95"></polygon>
+            <g class="anim-download-arrow">
+            <path d="M110 50 V73 M102 65 L110 74 L118 65" stroke="url(#accentGradMain-loader)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2"></path>
+            </g>
+            <polygon fill="var(--boat-shadow)" points="34,92 110,95 84,126 52,120"></polygon>
+            <polygon fill="var(--boat-light)" points="186,92 110,95 136,126 168,120"></polygon>
+            <polygon fill="var(--boat-mid)" points="110,95 84,126 136,126"></polygon>
+            <polygon fill="var(--boat-deep)" opacity="0.92" points="52,120 168,120 152,130 68,130"></polygon>
+            <path d="M110 22 L110 95 M34 92 L186 92 M110 95 L84 126 M110 95 L136 126" stroke="var(--primary-dark)" stroke-opacity="0.18" stroke-width="1.2"></path>
+            </g>
+            <g clip-path="url(#waveClipMain-loader)">
+            <g class="anim-wave-front">
+            <path d="M-40 130 Q -10 118, 20 130 T 80 130 T 140 130 T 200 130 T 260 130 T 320 130 L 320 175 L -40 175 Z" fill="var(--wave-1)"></path>
+            <path d="M-40 130 Q -10 118, 20 130 T 80 130 T 140 130 T 200 130 T 260 130 T 320 130" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"></path>
+            </g>
+            </g>
+            </svg>
+        <div class="voyage-copy">
+          <strong id="voyage-title"></strong>
+          <p id="voyage-detail"></p>
+          <progress id="voyage-progress" max="100" aria-label="İşlem ilerlemesi"></progress>
+        </div>
+        <span id="voyage-percent" class="voyage-percent"></span>
+      </div>
+      <p id="jobs-message" class="feedback" role="status"></p>
+      <p id="job-announcement" class="sr" role="status"></p>
+      <div id="jobs">
+        <div class="empty" id="empty-jobs" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg>
+          <p>Henüz dosya yok.<span>Hazırladığın dosyalar burada görünecek.</span></p>
+          <a href="#indir" class="text-button">Bağlantı ekle <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </div>
+        <section class="job-group" id="active-jobs" aria-labelledby="active-heading" hidden>
+          <h3 id="active-heading">Hazırlananlar</h3>
+          <div data-rows></div>
+        </section>
+        <section class="job-group" id="ready-jobs" aria-labelledby="ready-heading" hidden>
+          <h3 id="ready-heading">Hazır dosyalar</h3>
+          <div data-rows></div>
+        </section>
+        <section class="job-group" id="past-jobs" aria-labelledby="past-heading" hidden>
+          <h3 id="past-heading">Geçmiş</h3>
+          <div data-rows></div>
+        </section>
+      </div>
+    </section>
+    <section id="yardim" class="help" aria-labelledby="help-heading">
+      <div>
+        <h2 id="help-heading">Kaynaklar ve sınırlar</h2>
+        <p>Yalnızca indirme iznin olan ve erişim koruması bulunmayan kaynakları kullan.</p>
+      </div>
+      <div class="help-details">
+        <details>
+          <summary>Doğrudan medya ve web sayfaları</summary>
+          <p>İzin verilen HTTPS alanlarındaki medya dosyaları ve standart video veya ses etiketleri işlenebilir. Birden fazla kaynak bulunursa seçim isteyebiliriz.</p>
+        </details>
+        <details>
+          <summary>HLS ve DASH yayınları</summary>
+          <p>Şifresiz ve sonlu yayınlar işlenebilir. Destek, manifestonun yapısına ve bütün parçaların erişimine bağlıdır. Canlı yayın ve DRM korumalı içerik işlenmez.</p>
+        </details>
+        <details>
+          <summary>Televizyon ve sosyal medya platformları</summary>
+          <p id="platform-summary">Bu kurulumun sayfa çözümleme seçenekleri yükleniyor.</p>
+          <ul id="platform-list" class="platform-list"></ul>
+        </details>
+        <details>
+          <summary>İzin verilen alan adları</summary>
+          <ul id="hosts" class="host-list"></ul>
+          <p id="hosts-status">Alan adları yükleniyor…</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap">
+    <strong>tuttuğunu <span>indir.</span></strong>
+    <a href="#yardim">Kaynak izinleri</a>
+  </footer>
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="player-head">
+      <h2 id="player-title">Dosya ön izlemesi</h2>
+      <button type="button" id="close-player" class="secondary close-player" autofocus aria-label="Kapat">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <p id="player-error" class="feedback" role="status"></p>
+    <div id="media"></div>
+  </dialog>
+  <template id="job-template">
+    <article class="job">
+      <div class="job-file-icon" aria-hidden="true"><svg class="icon"><use href="#icon-file"/></svg></div>
+      <div class="job-info">
+        <h4 data-title></h4>
+        <div class="job-status">
+          <span data-state-label></span>
+          <span data-details></span>
+        </div>
+        <p class="job-error" data-error hidden></p>
+        <p class="job-trace" data-trace hidden></p>
+      </div>
+      <div class="actions">
+        <a class="download primary" data-download download hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg> Dosyayı indir
+        </a>
+        <button type="button" class="secondary" data-preview hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg> Ön izle
+        </button>
+        <button type="button" class="secondary" data-cancel hidden>İptal et</button>
+        <button type="button" class="secondary" data-retry hidden>Yeniden dene</button>
+        <a class="secondary" data-diagnostics download hidden>Tanılama</a>
+        <button type="button" class="secondary" data-delete hidden>Sil</button>
+      </div>
+      <form class="candidate-list" data-select hidden></form>
+    </article>
+  </template>
+</body>
+</html>

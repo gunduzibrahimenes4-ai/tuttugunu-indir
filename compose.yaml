@@ -1,0 +1,67 @@
+services:
+  analyzer:
+    build:
+      context: .
+      dockerfile: Dockerfile.analyzer
+    network_mode: none
+    user: "10001:10001"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./deploy/playwright-seccomp.json
+    pids_limit: 192
+    mem_limit: 1024m
+    cpus: 1.5
+    shm_size: 128m
+    tmpfs:
+      - /tmp:size=160m,mode=1777
+    volumes:
+      - analyzer-socket:/run/ti-analyzer
+      - egress-socket:/run/ti-egress:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from resolver_wire import exchange; assert exchange('/run/ti-analyzer/worker.sock', {'action':'status'}, 2)['network']=='none'"]
+      interval: 8s
+      timeout: 3s
+      start_period: 40s
+      retries: 4
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 1024m
+    cpus: 2
+    ports:
+      - "127.0.0.1:${TI_COMPOSE_PORT:-8080}:10000"
+    environment:
+      TI_ORIGIN: ${TI_ORIGIN:?TI_ORIGIN gerekli}
+      TI_PASSWORD: ${TI_PASSWORD:?TI_PASSWORD gerekli}
+      TI_USERNAME: ${TI_USERNAME:-videoal}
+      TI_ALLOWED_HOSTS: ${TI_ALLOWED_HOSTS:-commons.wikimedia.org,upload.wikimedia.org,interactive-examples.mdn.mozilla.net}
+      TI_MAX_MIB: ${TI_MAX_MIB:-128}
+      TI_STAGE_SECONDS: ${TI_STAGE_SECONDS:-300}
+      TI_MAX_SEGMENTS: ${TI_MAX_SEGMENTS:-1000}
+      TI_PAGE_ASSETS: ${TI_PAGE_ASSETS:-}
+      TI_ANALYZER_SOCKET: /run/ti-analyzer/worker.sock
+      TI_EGRESS_SOCKET: /run/ti-egress/broker.sock
+    depends_on:
+      analyzer:
+        condition: service_healthy
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    volumes:
+      - job-data:/var/lib/ti/data
+      - analyzer-socket:/run/ti-analyzer:ro
+      - egress-socket:/run/ti-egress
+
+volumes:
+  job-data:
+  analyzer-socket:
+  egress-socket:
